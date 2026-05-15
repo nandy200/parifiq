@@ -1,0 +1,622 @@
+/**
+ * Parifiq Design System — CSS Variables
+ * Extracted from 18 Flutter UI screens (source of truth: lib/core/theme/)
+ *
+ * Usage: import this file once at the top of your CSS/web project.
+ * All values match the Flutter app 1:1.
+ */
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   DESIGN TOKENS — LIGHT MODE (DEFAULT)
+   ============================================================ */
+:root {
+
+  /* ----------------------------------------------------------
+     COLOR — SEMANTIC
+     ---------------------------------------------------------- */
+
+  /* Surface layers */
+  --color-background:     #F5F6FA;   /* App scaffold, page canvas */
+  --color-surface:        #FFFFFF;   /* Cards, inputs, bottom nav */
+  --color-primary:        #000000;   /* CTA buttons, selected states */
+
+  /* Text */
+  --color-text-primary:   #0F172A;   /* All headings, body, icons */
+  --color-text-secondary: #64748B;   /* Subtitles, captions, placeholders */
+
+  /* Borders & dividers */
+  --color-border:         #E2E8F0;   /* Card, input, chip borders */
+  --color-divider:        #F1F5F9;   /* Horizontal rules between list items */
+
+  /* Accent (indigo) */
+  --color-accent:         #818CF8;   /* Links, progress fill, chart highlight */
+  --color-accent-light:   #E0E7FF;   /* Chip backgrounds, recommendation card */
+  --color-accent-mid:     #A5B4FC;   /* Subtle tinting at 30% opacity */
+
+  /* Status — Live / Error */
+  --color-live:           #EF4444;   /* LIVE badge, danger text */
+  --color-live-light:     #FEE2E2;   /* Danger button bg */
+
+  /* Status — Success */
+  --color-success:        #22C55E;   /* Online dot, revenue share bar, subscribed */
+  --color-success-light:  #DCFCE7;   /* Subscriber notification pill bg */
+
+  /* Status — Warning */
+  --color-warning:        #F59E0B;   /* Star icons, earnings badge text */
+  --color-warning-light:  #FEF3C7;   /* Warning chip/badge background */
+
+  /* Status — Error (same as live) */
+  --color-error:          #EF4444;
+
+  /* Overlays */
+  --color-overlay-dark:   rgba(0, 0, 0, 0.50);
+  --color-overlay-video:  rgba(0, 0, 0, 0.54);   /* Viewer count badge */
+  --color-card-shadow:    rgba(0, 0, 0, 0.04);
+
+  /* One-off */
+  --color-logo-bg:        #DEF0F7;   /* Login screen logo circle */
+
+  /* ----------------------------------------------------------
+     COLOR — AVATAR PALETTE
+     Order matches Flutter avatarColors list (index = name.codeUnit % 8)
+     ---------------------------------------------------------- */
+  --avatar-0-indigo:  #6366F1;
+  --avatar-1-violet:  #8B5CF6;
+  --avatar-2-cyan:    #06B6D4;
+  --avatar-3-emerald: #10B981;
+  --avatar-4-amber:   #F59E0B;
+  --avatar-5-red:     #EF4444;
+  --avatar-6-pink:    #EC4899;
+  --avatar-7-teal:    #14B8A6;
+
+  /* ----------------------------------------------------------
+     COLOR — BREAKDOWN ICON CONTAINERS (Earnings screen)
+     ---------------------------------------------------------- */
+  --color-sessions-bg:   #EEF2FF;
+  --color-sessions-icon: #6366F1;
+  --color-resources-bg:  #FFF7ED;
+  --color-resources-icon:#EA580C;
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY
+     ---------------------------------------------------------- */
+  --font-family:      'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Font sizes */
+  --text-display-lg:   32px;   /* Login title, hero numbers */
+  --text-display-md:   28px;   /* Discovery hero tagline */
+  --text-headline-lg:  22px;   /* Screen titles */
+  --text-headline-md:  18px;   /* Section headers, metric values */
+  --text-headline-sm:  16px;   /* Sub-section headers, role card labels */
+  --text-title-lg:     15px;   /* Tutor name in rows, card titles */
+  --text-title-md:     14px;   /* Subject names, OAuth labels */
+  --text-body-lg:      16px;   /* Long-form reading */
+  --text-body-md:      14px;   /* Chat, form text */
+  --text-body-sm:      13px;   /* Metadata, supporting text */
+  --text-label-lg:     14px;   /* Button text, bold inline labels */
+  --text-label-md:     12px;   /* 'Book' button, star text, filter chips */
+  --text-label-sm:     11px;   /* Bottom nav (selected) */
+  --text-caption:      11px;   /* Timestamps, viewer count, metadata */
+  --text-overline:     10px;   /* Section category labels (LIVE TUTORS, etc.) */
+
+  /* Font weights */
+  --weight-regular:    400;
+  --weight-medium:     500;
+  --weight-semibold:   600;
+  --weight-bold:       700;
+  --weight-extrabold:  800;   /* Stripe 'S' in earnings card */
+
+  /* Letter spacing */
+  --tracking-tight-lg: -0.5px;   /* displayLarge */
+  --tracking-tight-md: -0.3px;   /* displayMedium */
+  --tracking-tight-sm: -0.2px;   /* headlineLarge */
+  --tracking-normal:    0px;
+  --tracking-wide-xs:   0.4px;   /* labelSmall */
+  --tracking-wide-sm:   0.5px;   /* liveBadge */
+  --tracking-wide-md:   1.0px;   /* overline, countdown timer */
+
+  /* Line heights */
+  --leading-tight:   1.2;
+  --leading-snug:    1.25;
+  --leading-normal:  1.4;
+  --leading-relaxed: 1.5;
+
+  /* ----------------------------------------------------------
+     SPACING  (4px base unit)
+     ---------------------------------------------------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-9:  36px;
+
+  /* Semantic aliases */
+  --space-screen-h:      20px;  /* Universal screen horizontal padding */
+  --space-screen-v-top:  16px;  /* SafeArea top padding */
+  --space-section-gap:   24px;  /* Vertical gap between major sections */
+  --space-card:          16px;  /* Standard card inner padding */
+  --space-card-lg:       20px;  /* Hero card inner padding */
+  --space-card-xl:       24px;  /* Dark CTA card inner padding */
+  --space-list-item:     14px;  /* List row symmetric padding */
+  --space-chip-h:        16px;  /* Chip horizontal padding */
+  --space-chip-v:         8px;  /* Chip vertical padding */
+  --space-inline:         8px;  /* Icon-to-text gap in chips and rows */
+
+  /* ----------------------------------------------------------
+     BORDER RADIUS
+     ---------------------------------------------------------- */
+  --radius-xs:       4px;    /* Progress bars, accent bar on lesson items */
+  --radius-sm:      10px;    /* Subscriber notification pill */
+  --radius-md:      12px;    /* Input fields, OAuth buttons, streaming cards */
+  --radius-lg:      14px;    /* Standard cards (tutor rows, metric, list items) */
+  --radius-xl:      16px;    /* Larger cards (weekly goal, role cards) */
+  --radius-2xl:     20px;    /* Hero cards (countdown, payout, streaming now) */
+  --radius-pill-sm: 20px;    /* Small pill buttons (Book, Join, filter chips) */
+  --radius-pill:    26px;    /* Full-width CTA buttons */
+  --radius-circle:  9999px;  /* Avatars, icon circles, logo */
+  --radius-icon-sm: 10px;    /* Icon container (resources tile) */
+  --radius-icon-md: 12px;    /* Icon container (breakdown rows) */
+
+  /* ----------------------------------------------------------
+     SIZING — BUTTONS
+     ---------------------------------------------------------- */
+  --size-btn-height:       52px;
+  --size-btn-height-sm:    36px;
+
+  /* ----------------------------------------------------------
+     SIZING — AVATARS
+     ---------------------------------------------------------- */
+  --size-avatar-xs:  20px;
+  --size-avatar-sm:  22px;
+  --size-avatar-md:  28px;
+  --size-avatar-lg:  36px;
+  --size-avatar-xl:  40px;
+  --size-avatar-2xl: 44px;
+  --size-avatar-3xl: 72px;
+
+  /* ----------------------------------------------------------
+     SIZING — ICONS
+     ---------------------------------------------------------- */
+  --size-icon-xs:   12px;
+  --size-icon-sm:   14px;
+  --size-icon-md:   18px;
+  --size-icon-lg:   20px;
+  --size-icon-xl:   22px;   /* Standard AppBar / default */
+  --size-icon-2xl:  24px;
+  --size-icon-3xl:  26px;
+  --size-icon-4xl:  36px;
+  --size-icon-hero: 56px;
+
+  /* ----------------------------------------------------------
+     SIZING — CARDS
+     ---------------------------------------------------------- */
+  --size-card-live-tutor-w:    150px;
+  --size-card-live-tutor-h:    180px;
+  --size-card-trending-w:      200px;
+  --size-card-trending-h:      220px;
+  --size-card-streaming-now-w: 160px;
+  --size-card-streaming-now-h: 140px;
+  --size-card-thumbnail-h:     100px;   /* Live tutor card gradient header */
+  --size-card-thumbnail-lg-h:  120px;   /* Trending card gradient header */
+  --size-video-player-h:       220px;
+
+  /* ----------------------------------------------------------
+     SIZING — PROGRESS BARS
+     ---------------------------------------------------------- */
+  --size-progress-sm: 4px;
+  --size-progress-md: 6px;
+  --size-progress-lg: 8px;
+
+  /* ----------------------------------------------------------
+     BORDERS
+     ---------------------------------------------------------- */
+  --border-width:       1px;
+  --border-width-focus: 1.5px;
+  --border-default:     1px solid var(--color-border);
+
+  /* ----------------------------------------------------------
+     ANIMATION
+     ---------------------------------------------------------- */
+  --duration-fast:   150ms;
+  --duration-normal: 200ms;
+  --duration-slow:   300ms;
+  --easing-standard: ease-in-out;
+
+  /* ----------------------------------------------------------
+     ELEVATION / SHADOWS
+     ---------------------------------------------------------- */
+  --shadow-none: none;   /* All buttons use elevation: 0 */
+  --shadow-card: 0 1px 3px var(--color-card-shadow);
+}
+
+
+/* ============================================================
+   DARK MODE
+   Override semantic tokens only; structural tokens stay the same.
+   Recommended values (not yet implemented in the Flutter app).
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background:     #0F172A;
+    --color-surface:        #1E293B;
+    --color-primary:        #FFFFFF;
+    --color-text-primary:   #F8FAFC;
+    --color-text-secondary: #94A3B8;
+    --color-border:         #334155;
+    --color-divider:        #1E293B;
+    --color-card-shadow:    rgba(0, 0, 0, 0.30);
+  }
+}
+
+
+/* ============================================================
+   UTILITY CLASSES
+   Mirror the token values as utility classes for web prototype use.
+   ============================================================ */
+
+/* --- Text scale --- */
+.text-display-lg  { font-size: var(--text-display-lg);  font-weight: var(--weight-bold);     letter-spacing: var(--tracking-tight-lg); }
+.text-display-md  { font-size: var(--text-display-md);  font-weight: var(--weight-bold);     letter-spacing: var(--tracking-tight-md); }
+.text-headline-lg { font-size: var(--text-headline-lg); font-weight: var(--weight-bold);     letter-spacing: var(--tracking-tight-sm); }
+.text-headline-md { font-size: var(--text-headline-md); font-weight: var(--weight-semibold); }
+.text-headline-sm { font-size: var(--text-headline-sm); font-weight: var(--weight-semibold); }
+.text-title-lg    { font-size: var(--text-title-lg);    font-weight: var(--weight-semibold); }
+.text-title-md    { font-size: var(--text-title-md);    font-weight: var(--weight-medium);   }
+.text-body-lg     { font-size: var(--text-body-lg);     font-weight: var(--weight-regular);  line-height: var(--leading-relaxed); }
+.text-body-md     { font-size: var(--text-body-md);     font-weight: var(--weight-regular);  line-height: var(--leading-relaxed); }
+.text-body-sm     { font-size: var(--text-body-sm);     font-weight: var(--weight-regular);  color: var(--color-text-secondary); }
+.text-label-lg    { font-size: var(--text-label-lg);    font-weight: var(--weight-semibold); }
+.text-label-md    { font-size: var(--text-label-md);    font-weight: var(--weight-medium);   color: var(--color-text-secondary); }
+.text-label-sm    { font-size: var(--text-label-sm);    font-weight: var(--weight-medium);   letter-spacing: var(--tracking-wide-xs); }
+.text-caption     { font-size: var(--text-caption);     font-weight: var(--weight-regular);  color: var(--color-text-secondary); }
+.text-overline    { font-size: var(--text-overline);    font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide-md); text-transform: uppercase; color: var(--color-text-secondary); }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--text-title-lg);
+  font-weight: var(--weight-semibold);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--duration-normal) var(--easing-standard);
+  text-decoration: none;
+}
+.btn:active { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  height: var(--size-btn-height);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-6);
+  width: 100%;
+}
+.btn-secondary {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  height: var(--size-btn-height);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-6);
+}
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  height: var(--size-btn-height);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-focus) solid var(--color-border) !important;
+  padding: 0 var(--space-6);
+  width: 100%;
+}
+.btn-danger {
+  background: var(--color-live-light);
+  color: var(--color-live);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-6);
+}
+.btn-sm-dark {
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill-sm);
+}
+.btn-sm-light {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill-sm);
+  border: var(--border-default);
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: var(--border-default);
+  padding: var(--space-card);
+}
+.card-hero {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: var(--border-default);
+  padding: var(--space-card-lg);
+}
+.card-dark {
+  background: var(--color-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-card-xl);
+  color: #fff;
+}
+
+/* --- Input --- */
+.input {
+  width: 100%;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-family: var(--font-family);
+  font-size: var(--text-body-md);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color var(--duration-normal) var(--easing-standard);
+}
+.input::placeholder { color: var(--color-text-secondary); }
+.input:focus { border-width: var(--border-width-focus); border-color: var(--color-primary); }
+.input.error { border-color: var(--color-error); }
+
+/* --- Filter Chip --- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-chip-v) var(--space-chip-h);
+  border-radius: var(--radius-pill-sm);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--easing-standard),
+              border-color var(--duration-fast) var(--easing-standard),
+              color var(--duration-fast) var(--easing-standard);
+}
+.chip.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* --- Live Badge --- */
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-live);
+  color: #fff;
+  font-size: var(--text-overline);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide-sm);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+}
+.badge-live.mini {
+  font-size: 9px;
+  padding: 2px 6px;
+}
+
+/* --- Viewer Count Badge --- */
+.badge-viewers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.54);
+  color: #fff;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Avatar --- */
+.avatar {
+  border-radius: var(--radius-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.avatar-initials {
+  color: #fff;
+  font-weight: var(--weight-bold);
+  /* font-size: calc(size * 0.36) — set dynamically */
+}
+.avatar-online::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28%;
+  height: 28%;
+  border-radius: var(--radius-circle);
+  background: var(--color-success);
+  border: 1.5px solid #fff;
+}
+
+/* --- Progress Bar --- */
+.progress {
+  width: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--color-border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-xs);
+  transition: width var(--duration-slow) var(--easing-standard);
+}
+.progress-accent { background: var(--color-accent); }
+.progress-success { background: var(--color-success); }
+.progress-white { background: #fff; }
+
+/* --- Divider --- */
+.divider {
+  height: 1px;
+  background: var(--color-divider);
+  border: none;
+  margin: 0;
+}
+
+/* --- Section Header Row --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--space-screen-h) 12px;
+}
+.section-header-link {
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* --- Role Card (Login) --- */
+.role-card {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--duration-normal) var(--easing-standard),
+              border-color var(--duration-normal) var(--easing-standard);
+}
+.role-card.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.role-card.selected .role-card-label { color: #fff; }
+.role-card.selected .role-card-subtitle { color: rgba(255,255,255,0.7); }
+
+/* --- OAuth Button --- */
+.btn-oauth {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: var(--border-default);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--text-title-md);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-family: var(--font-family);
+}
+
+/* --- Switch --- */
+.switch-track {
+  width: 44px;
+  height: 24px;
+  border-radius: var(--radius-circle);
+  background: var(--color-border);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--duration-normal) var(--easing-standard);
+}
+.switch-track.on { background: var(--color-primary); }
+.switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-circle);
+  background: var(--color-text-secondary);
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: left var(--duration-normal) var(--easing-standard),
+              background var(--duration-normal) var(--easing-standard);
+}
+.switch-track.on .switch-thumb {
+  left: 23px;
+  background: var(--color-surface);
+}
+
+/* --- Icon Button (circle) --- */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-circle);
+  border: var(--border-default);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity var(--duration-normal);
+}
+.icon-btn:active { opacity: 0.7; }
+.icon-btn.dark {
+  background: rgba(0,0,0,0.54);
+  border: none;
+}
+
+/* --- Metric Card (Tutor Studio) --- */
+.metric-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: var(--border-default);
+  padding: var(--space-4);
+  flex: 1;
+}
+.metric-card-label { composes: text-overline; margin-bottom: 6px; }
+.metric-card-value { composes: text-headline-md; font-weight: var(--weight-bold); margin-bottom: 4px; }
+.metric-card-change-positive { font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--color-success); }
+.metric-card-change-negative { font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--color-error); }
+
+/* --- Lesson Color Bar (left accent) --- */
+.lesson-accent-bar {
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+/* colors cycle: accent (#818CF8), success (#22C55E), warning (#F59E0B) */
+
+/* --- Category Card (2×2 grid) --- */
+.category-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.category-coding  { background: var(--color-accent-light); }
+.category-math    { background: var(--color-warning-light); }
+.category-lang    { background: var(--color-success-light); }
+.category-design  { background: #FCE7F3; }   /* Pink light */
