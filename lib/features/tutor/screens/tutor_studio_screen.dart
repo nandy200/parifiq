@@ -8,6 +8,7 @@ import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/models/models.dart';
 import '../providers/tutor_provider.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class TutorStudioScreen extends ConsumerWidget {
   const TutorStudioScreen({super.key});
@@ -20,7 +21,7 @@ class TutorStudioScreen extends ConsumerWidget {
     final lessons = ref.watch(tutorLessonsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -56,7 +57,7 @@ class TutorStudioScreen extends ConsumerWidget {
                       width: 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: isLive ? AppColors.live : AppColors.secondaryText,
+                        color: isLive ? AppColors.live : PQTheme.red,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -64,7 +65,7 @@ class TutorStudioScreen extends ConsumerWidget {
                     Text(
                       isLive ? 'LIVE' : 'OFFLINE',
                       style: AppTextStyles.overline.copyWith(
-                        color: isLive ? AppColors.live : AppColors.secondaryText,
+                        color: isLive ? AppColors.live : PQTheme.red,
                       ),
                     ),
                   ],
@@ -84,9 +85,9 @@ class TutorStudioScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: PQTheme.vvPale,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.vvSoft),
         ),
         child: Row(
           children: [
@@ -125,9 +126,9 @@ class TutorStudioScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: PQTheme.vvPale,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.vvSoft),
         ),
         child: Row(
           children: [
@@ -170,7 +171,7 @@ class TutorStudioScreen extends ConsumerWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            color: AppColors.primary,
+            color: PQTheme.vvDeep,
             borderRadius: BorderRadius.circular(26),
           ),
           child: Row(
@@ -202,12 +203,12 @@ class TutorStudioScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.warningLight,
+                  color: PQTheme.amberBg,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   'LAST 30 DAYS',
-                  style: AppTextStyles.overline.copyWith(color: AppColors.warning),
+                  style: AppTextStyles.overline.copyWith(color: PQTheme.amber),
                 ),
               ),
             ],
@@ -241,7 +242,7 @@ class TutorStudioScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: PQTheme.lightBorder),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,9 +272,9 @@ class TutorStudioScreen extends ConsumerWidget {
                 onTap: () {},
                 child: Row(
                   children: [
-                    const Icon(Icons.add, size: 16, color: AppColors.accent),
+                    const Icon(Icons.add, size: 16, color: PQTheme.vvDeep),
                     const SizedBox(width: 4),
-                    Text('Add New', style: AppTextStyles.labelMedium.copyWith(color: AppColors.accent)),
+                    Text('Add New', style: AppTextStyles.labelMedium.copyWith(color: PQTheme.vvDeep)),
                   ],
                 ),
               ),
@@ -296,7 +297,7 @@ class TutorStudioScreen extends ConsumerWidget {
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: PQTheme.lightBorder),
           ),
           child: Row(
             children: [
@@ -319,7 +320,7 @@ class TutorStudioScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.secondaryText),
+              const Icon(Icons.chevron_right, color: PQTheme.vvMid),
             ],
           ),
         ),
@@ -348,7 +349,7 @@ class _MetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: PQTheme.lightBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -411,7 +412,7 @@ class _RevenueChart extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
                     days[i],
-                    style: AppTextStyles.caption.copyWith(fontSize: 10),
+                    style: AppTextStyles.caption.copyWith(fontSize: 10, color: PQTheme.vvMid),
                   ),
                 );
               },
@@ -427,7 +428,7 @@ class _RevenueChart extends StatelessWidget {
             barRods: [
               BarChartRodData(
                 toY: e.value,
-                color: isHighest ? AppColors.accent : AppColors.accentLight,
+                color: isHighest ? PQTheme.vvPrimary : PQTheme.vvMist,
                 width: 14,
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(4),
@@ -463,7 +464,7 @@ class _LessonListItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           children: [
@@ -500,7 +501,7 @@ class _LessonListItem extends StatelessWidget {
               child: Text(
                 'Edit',
                 style: AppTextStyles.labelMedium.copyWith(
-                  color: AppColors.accent,
+                  color: PQTheme.vvDeep,
                   fontWeight: FontWeight.w600,
                 ),
               ),

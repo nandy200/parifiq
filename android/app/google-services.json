@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "119346115396",
+    "project_id": "parifiq",
+    "storage_bucket": "parifiq.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119346115396:android:cc126d7f62fbb611c11d11",
+        "android_client_info": {
+          "package_name": "com.parifiq.parifiq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8mOIq-ryjoE012WpbC6REhpRLsQJMoso"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

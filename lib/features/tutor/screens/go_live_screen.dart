@@ -6,6 +6,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../providers/tutor_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 const _subjects = [
   'Mathematics', 'Physics', 'Chemistry', 'Computer Science',
@@ -62,7 +63,7 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
     final goLiveState = ref.watch(goLiveStateProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.darkBg,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.close),
@@ -76,7 +77,7 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
               onPressed: () {},
               child: Text(
                 'Preview',
-                style: AppTextStyles.labelLarge.copyWith(color: AppColors.accent),
+                style: AppTextStyles.labelLarge.copyWith(color: PQTheme.vvPrimary),
               ),
             ),
           ),
@@ -92,7 +93,7 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
               height: 200,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: AppColors.primaryText,
+                color: PQTheme.darkSurface,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -138,16 +139,16 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
                     duration: const Duration(milliseconds: 150),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : AppColors.surface,
+                      color: isSelected ? PQTheme.vvDeep : PQTheme.darkElevated,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: isSelected ? AppColors.primary : AppColors.border,
+                        color: isSelected ? PQTheme.vvDeep : PQTheme.white08,
                       ),
                     ),
                     child: Text(
                       subject,
                       style: AppTextStyles.labelMedium.copyWith(
-                        color: isSelected ? Colors.white : AppColors.primaryText,
+                        color: isSelected ? Colors.white : PQTheme.white30,
                       ),
                     ),
                   ),
@@ -180,6 +181,7 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
               label: 'Go Live',
               isLoading: goLiveState.isStarting,
               onTap: _startStream,
+              backgroundColor: PQTheme.vvPrimary,
               icon: const Icon(Icons.cast, color: Colors.white, size: 18),
             ),
             const SizedBox(height: 24),
@@ -210,9 +212,9 @@ class _ToggleSetting extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: PQTheme.darkCard,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: PQTheme.white08),
       ),
       child: Row(
         children: [
@@ -220,10 +222,10 @@ class _ToggleSetting extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: PQTheme.darkElevated,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, size: 20, color: AppColors.secondaryText),
+            child: Icon(icon, size: 20, color: PQTheme.white60),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -235,7 +237,12 @@ class _ToggleSetting extends StatelessWidget {
               ],
             ),
           ),
-          Switch(value: value, onChanged: onChanged),
+          Switch(
+                value: value,
+                onChanged: onChanged,
+                activeTrackColor: PQTheme.vvDeep,
+                inactiveTrackColor: PQTheme.vvSoft,
+              ),
         ],
       ),
     );

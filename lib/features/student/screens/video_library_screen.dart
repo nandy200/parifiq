@@ -6,6 +6,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 const _libraryTabs = ['All Lessons', 'Math', 'Science', 'Design'];
 
@@ -38,7 +39,7 @@ class _VideoLibraryScreenState extends ConsumerState<VideoLibraryScreen>
     final continueWatching = lessons.first;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -83,14 +84,14 @@ class _VideoLibraryScreenState extends ConsumerState<VideoLibraryScreen>
       margin: const EdgeInsets.symmetric(horizontal: 20),
       height: 40,
       decoration: BoxDecoration(
-        color: AppColors.border,
+        color: PQTheme.vvPale,
         borderRadius: BorderRadius.circular(10),
       ),
       child: TabBar(
         controller: _tabController,
         dividerColor: Colors.transparent,
         indicator: BoxDecoration(
-          color: AppColors.surface,
+          color: PQTheme.vvMid,
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
@@ -103,8 +104,8 @@ class _VideoLibraryScreenState extends ConsumerState<VideoLibraryScreen>
         indicatorSize: TabBarIndicatorSize.tab,
         labelStyle: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600),
         unselectedLabelStyle: AppTextStyles.labelMedium,
-        labelColor: AppColors.primaryText,
-        unselectedLabelColor: AppColors.secondaryText,
+        labelColor: Colors.white,
+        unselectedLabelColor: PQTheme.vvMid,
         tabs: _libraryTabs.map((t) => Tab(text: t)).toList(),
         padding: const EdgeInsets.all(3),
       ),
@@ -133,8 +134,8 @@ class _VideoLibraryScreenState extends ConsumerState<VideoLibraryScreen>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
+        color: PQTheme.lightCard,
+        border: Border(top: BorderSide(color: PQTheme.lightBorder)),
       ),
       child: Column(
         children: [
@@ -155,6 +156,7 @@ class _VideoLibraryScreenState extends ConsumerState<VideoLibraryScreen>
             label: 'Browse Live Lessons',
             onTap: () => context.go('/student/browse'),
             icon: const Icon(Icons.live_tv, color: Colors.white, size: 18),
+            backgroundColor: PQTheme.vvDeep,
           ),
         ],
       ),
@@ -174,7 +176,7 @@ class _ContinueWatchingCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,7 +191,7 @@ class _ContinueWatchingCard extends StatelessWidget {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        AppColors.secondaryText.withOpacity(0.3),
+                        PQTheme.vvMid.withOpacity(0.3),
                         AppColors.primaryText,
                       ],
                     ),
@@ -238,11 +240,11 @@ class _ContinueWatchingCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.person_outline, size: 13, color: AppColors.secondaryText),
+                      const Icon(Icons.person_outline, size: 13, color: PQTheme.vvMid),
                       const SizedBox(width: 4),
                       Text(lesson.tutorName, style: AppTextStyles.caption),
                       const SizedBox(width: 12),
-                      const Icon(Icons.remove_red_eye_outlined, size: 13, color: AppColors.secondaryText),
+                      const Icon(Icons.remove_red_eye_outlined, size: 13, color: PQTheme.vvMid),
                       const SizedBox(width: 4),
                       Text('${lesson.viewerCountFormatted} views', style: AppTextStyles.caption),
                     ],
@@ -314,7 +316,7 @@ class _VideoListItem extends StatelessWidget {
                 const SizedBox(height: 2),
                 Row(
                   children: [
-                    const Icon(Icons.remove_red_eye_outlined, size: 11, color: AppColors.secondaryText),
+                    const Icon(Icons.remove_red_eye_outlined, size: 11, color: PQTheme.vvMid),
                     const SizedBox(width: 3),
                     Text('${lesson.viewerCountFormatted} views', style: AppTextStyles.caption.copyWith(fontSize: 10)),
                   ],
@@ -323,7 +325,7 @@ class _VideoListItem extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.more_vert, size: 18, color: AppColors.secondaryText),
+            icon: const Icon(Icons.more_vert, size: 18, color: PQTheme.vvMid),
             onPressed: () {},
           ),
         ],

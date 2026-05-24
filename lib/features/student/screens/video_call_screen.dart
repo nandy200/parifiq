@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class VideoCallScreen extends StatefulWidget {
   final String callId;
@@ -100,7 +101,7 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.9),
+                      color: PQTheme.vvPale,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -110,14 +111,14 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                           width: 8,
                           height: 8,
                           decoration: const BoxDecoration(
-                            color: Colors.white,
+                            color: PQTheme.vvMid,
                             shape: BoxShape.circle,
                           ),
                         ),
                         const SizedBox(width: 6),
                         Text(
                           'Screen sharing active',
-                          style: AppTextStyles.caption.copyWith(color: Colors.white),
+                          style: AppTextStyles.caption.copyWith(color: PQTheme.vvMid),
                         ),
                       ],
                     ),
@@ -220,7 +221,7 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 decoration: const BoxDecoration(
                   color: Colors.white,
-                  border: Border(top: BorderSide(color: AppColors.border)),
+                  border: Border(top: BorderSide(color: PQTheme.lightBorder)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -321,10 +322,10 @@ class _ControlButton extends StatelessWidget {
       bg = AppColors.live;
       iconColor = Colors.white;
     } else if (!isActive) {
-      bg = AppColors.border;
-      iconColor = AppColors.secondaryText;
+      bg = PQTheme.vvSoft;
+      iconColor = PQTheme.vvMid;
     } else {
-      bg = AppColors.background;
+      bg = PQTheme.lightBg;
       iconColor = AppColors.primaryText;
     }
 

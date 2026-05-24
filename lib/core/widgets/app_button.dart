@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../../theme/parifiq_theme.dart';
 
 enum AppButtonVariant { primary, secondary, outline, ghost, danger }
 
@@ -15,6 +16,9 @@ class AppButton extends StatelessWidget {
   final Widget? icon;
   final double? fontSize;
 
+  final Color? backgroundColor;
+  final Color? foregroundColor;
+
   const AppButton({
     super.key,
     required this.label,
@@ -26,16 +30,20 @@ class AppButton extends StatelessWidget {
     this.borderRadius = 26,
     this.icon,
     this.fontSize,
+    this.backgroundColor,
+    this.foregroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = _resolveColors();
+    final bg = backgroundColor ?? colors.$1;
+    final fg = foregroundColor ?? colors.$2;
     return SizedBox(
       width: isFullWidth ? double.infinity : null,
       height: height,
       child: Material(
-        color: colors.$1,
+        color: bg,
         borderRadius: BorderRadius.circular(borderRadius),
         child: InkWell(
           onTap: isLoading ? null : onTap,
@@ -45,7 +53,7 @@ class AppButton extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(borderRadius),
               border: variant == AppButtonVariant.outline
-                  ? Border.all(color: AppColors.border, width: 1.5)
+                  ? Border.all(color: PQTheme.lightBorder, width: 1.5)
                   : null,
             ),
             child: Row(
@@ -58,7 +66,7 @@ class AppButton extends StatelessWidget {
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: colors.$2,
+                      color: fg,
                     ),
                   )
                 else ...[
@@ -69,7 +77,7 @@ class AppButton extends StatelessWidget {
                   Text(
                     label,
                     style: AppTextStyles.labelLarge.copyWith(
-                      color: colors.$2,
+                      color: fg,
                       fontSize: fontSize ?? 15,
                       fontWeight: FontWeight.w600,
                     ),
@@ -86,7 +94,7 @@ class AppButton extends StatelessWidget {
   (Color, Color) _resolveColors() {
     switch (variant) {
       case AppButtonVariant.primary:
-        return (AppColors.primary, AppColors.surface);
+        return (PQTheme.vvDeep, PQTheme.lightCard);
       case AppButtonVariant.secondary:
         return (AppColors.accentLight, AppColors.accent);
       case AppButtonVariant.outline:
@@ -118,9 +126,9 @@ class AppSmallButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.primary : AppColors.surface,
+          color: isDark ? PQTheme.vvDeep : AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: isDark ? null : Border.all(color: AppColors.border),
+          border: isDark ? null : Border.all(color: PQTheme.lightBorder),
         ),
         child: Text(
           label,

@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../providers/auth_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 const _allSubjects = [
   'Mathematics',
@@ -75,14 +76,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Container(
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: PQTheme.lightBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
                 child: FractionallySizedBox(
                   widthFactor: 0.66,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.primary,
+                      color: PQTheme.vvMid,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -94,7 +95,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               const SizedBox(height: 8),
               Text(
                 'Choose how you want to experience the future of live education.',
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.secondaryText),
+                style: AppTextStyles.bodyMedium.copyWith(color: PQTheme.vvMid),
               ),
               const SizedBox(height: 28),
 
@@ -180,9 +181,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppColors.accentLight,
+                    color: PQTheme.vvPale,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.accentMid.withOpacity(0.4)),
+                    border: Border.all(color: PQTheme.vvSoft),
                   ),
                   child: Row(
                     children: [
@@ -203,9 +204,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               const SizedBox(height: 28),
 
               AppButton(
-                label: 'Create Account',
-                isLoading: auth.isLoading,
-                onTap: _createAccount,
+                label: 'Next',
+                onTap: () => context.go('/create-account', extra: {
+                  'role': _selectedRole,
+                  'interests': _selectedSubjects.toList(),
+                }),
+                backgroundColor: PQTheme.vvDeep,
               ),
               const SizedBox(height: 16),
               Center(
@@ -252,10 +256,10 @@ class _OnboardingRoleCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surface,
+          color: isSelected ? PQTheme.vvDeep : AppColors.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? PQTheme.vvDeep : PQTheme.lightBorder,
           ),
         ),
         child: Column(
@@ -265,12 +269,12 @@ class _OnboardingRoleCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: isSelected ? Colors.white24 : AppColors.background,
+                color: isSelected ? Colors.white24 : PQTheme.lightBg,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                color: isSelected ? Colors.white : AppColors.secondaryText,
+                color: isSelected ? Colors.white : PQTheme.vvMid,
                 size: 20,
               ),
             ),
@@ -285,7 +289,7 @@ class _OnboardingRoleCard extends StatelessWidget {
             Text(
               subtitle,
               style: AppTextStyles.bodySmall.copyWith(
-                color: isSelected ? Colors.white70 : AppColors.secondaryText,
+                color: isSelected ? Colors.white70 : PQTheme.vvMid,
                 fontSize: 11,
               ),
             ),
@@ -318,10 +322,10 @@ class _InterestTile extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surface,
+          color: isSelected ? PQTheme.vvDeep : AppColors.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? PQTheme.vvDeep : PQTheme.lightBorder,
           ),
         ),
         child: Row(
@@ -329,7 +333,7 @@ class _InterestTile extends StatelessWidget {
             Icon(
               icon,
               size: 18,
-              color: isSelected ? Colors.white : AppColors.secondaryText,
+              color: isSelected ? Colors.white : PQTheme.vvMid,
             ),
             const SizedBox(width: 12),
             Text(

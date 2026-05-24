@@ -7,6 +7,7 @@ import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/widgets/live_badge.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 const _filterSubjects = ['Mathematics', 'Physics', 'Coding', 'Chemistry', 'Languages'];
 
@@ -34,7 +35,7 @@ class _FindTutorScreenState extends ConsumerState<FindTutorScreen> {
     final liveTutors = tutors.where((t) => t.isLive).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -75,15 +76,15 @@ class _FindTutorScreenState extends ConsumerState<FindTutorScreen> {
                     fillColor: AppColors.surface,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(12)),
-                      borderSide: BorderSide(color: AppColors.border),
+                      borderSide: BorderSide(color: PQTheme.vvSoft),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(12)),
-                      borderSide: BorderSide(color: AppColors.border),
+                      borderSide: BorderSide(color: PQTheme.vvSoft),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(12)),
-                      borderSide: BorderSide(color: AppColors.primary, width: 1.5),
+                      borderSide: BorderSide(color: PQTheme.vvDeep, width: 1.5),
                     ),
                     contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   ),
@@ -113,10 +114,10 @@ class _FindTutorScreenState extends ConsumerState<FindTutorScreen> {
                         margin: const EdgeInsets.only(right: 8),
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
-                          color: isSelected ? AppColors.primary : AppColors.surface,
+                          color: isSelected ? PQTheme.vvDeep : AppColors.surface,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: isSelected ? AppColors.primary : AppColors.border,
+                            color: isSelected ? PQTheme.vvDeep : PQTheme.vvSoft,
                           ),
                         ),
                         child: Row(
@@ -125,7 +126,7 @@ class _FindTutorScreenState extends ConsumerState<FindTutorScreen> {
                             Icon(
                               Icons.functions,
                               size: 14,
-                              color: isSelected ? Colors.white : AppColors.secondaryText,
+                              color: isSelected ? Colors.white : PQTheme.vvMid,
                             ),
                             const SizedBox(width: 6),
                             Text(
@@ -302,7 +303,7 @@ class _TutorLeaderboardRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           children: [
@@ -344,10 +345,10 @@ class _TutorLeaderboardRow extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: PQTheme.vvDeep),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text('Book', style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600)),
+                child: Text('Book', style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600, color: PQTheme.vvDeep)),
               ),
             ),
           ],

@@ -9,6 +9,7 @@ import '../../../core/widgets/live_badge.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class StudentDashboardScreen extends ConsumerStatefulWidget {
   const StudentDashboardScreen({super.key});
@@ -51,7 +52,7 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
     final upcomingCalls = ref.watch(upcomingCallsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -104,7 +105,7 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: PQTheme.vvDeep,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
@@ -166,7 +167,7 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,7 +187,7 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
                 value: 0.75,
-                backgroundColor: AppColors.border,
+                backgroundColor: PQTheme.lightBorder,
                 valueColor: const AlwaysStoppedAnimation(AppColors.accent),
                 minHeight: 6,
               ),
@@ -213,14 +214,14 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
           child: Row(
             children: [
-              Text('LIVE TUTORS', style: AppTextStyles.headlineSmall),
+              Text('LIVE TUTORS', style: AppTextStyles.headlineSmall.copyWith(color: PQTheme.vvMid)),
               const Spacer(),
               GestureDetector(
                 onTap: () => context.go('/student/browse'),
                 child: Text(
                   'See All',
                   style: AppTextStyles.labelMedium.copyWith(
-                    color: AppColors.accent,
+                    color: PQTheme.vvDeep,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -250,7 +251,7 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-          child: Text('UPCOMING 1-ON-1 CALLS', style: AppTextStyles.headlineSmall),
+          child: Text('UPCOMING 1-ON-1 CALLS', style: AppTextStyles.headlineSmall.copyWith(color: PQTheme.vvMid)),
         ),
         ...calls.map((call) => _CallListTile(
               booking: call,
@@ -268,9 +269,9 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.accentLight,
+            color: PQTheme.vvPale,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.accentMid.withOpacity(0.3)),
+            border: Border.all(color: PQTheme.vvSoft),
           ),
           child: Row(
             children: [
@@ -296,7 +297,7 @@ class _StudentDashboardScreenState extends ConsumerState<StudentDashboardScreen>
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.secondaryText),
+              const Icon(Icons.chevron_right, color: PQTheme.vvMid),
             ],
           ),
         ),
@@ -342,7 +343,7 @@ class _LiveTutorCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -395,7 +396,7 @@ class _LiveTutorCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.people_outline, size: 12, color: AppColors.secondaryText),
+                      const Icon(Icons.people_outline, size: 12, color: PQTheme.vvMid),
                       const SizedBox(width: 4),
                       Text(
                         '${tutor.followersFormatted} watching',
@@ -433,7 +434,7 @@ class _CallListTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           children: [
@@ -455,7 +456,7 @@ class _CallListTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Row(
                     children: [
-                      const Icon(Icons.schedule, size: 12, color: AppColors.secondaryText),
+                      const Icon(Icons.schedule, size: 12, color: PQTheme.vvMid),
                       const SizedBox(width: 4),
                       Text(booking.timeRangeFormatted, style: AppTextStyles.caption),
                     ],
@@ -468,7 +469,7 @@ class _CallListTile extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: PQTheme.vvDeep,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(

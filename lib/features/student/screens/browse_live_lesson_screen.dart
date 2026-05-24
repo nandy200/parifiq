@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../theme/parifiq_theme.dart';
 import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/widgets/live_badge.dart';
 import '../../tutor/providers/tutor_provider.dart';
@@ -53,7 +54,7 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
           _buildVideoArea(tutor),
           Expanded(
             child: Container(
-              color: AppColors.surface,
+              color: PQTheme.lightCard,
               child: Column(
                 children: [
                   _buildTabBar(),
@@ -175,15 +176,15 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
   Widget _buildTabBar() {
     return Container(
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.border)),
+        border: Border(bottom: BorderSide(color: PQTheme.lightBorder)),
       ),
       child: TabBar(
         controller: _tabController,
         labelStyle: AppTextStyles.labelLarge.copyWith(fontSize: 13),
         unselectedLabelStyle: AppTextStyles.bodySmall,
         labelColor: AppColors.primaryText,
-        unselectedLabelColor: AppColors.secondaryText,
-        indicatorColor: AppColors.primary,
+        unselectedLabelColor: PQTheme.vvMid,
+        indicatorColor: PQTheme.vvDeep,
         indicatorWeight: 2,
         tabs: const [
           Tab(text: 'Live Chat'),
@@ -245,9 +246,9 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: PQTheme.lightBg,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: PQTheme.lightBorder),
             ),
             child: Row(
               children: [
@@ -262,7 +263,7 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
                     ],
                   ),
                 ),
-                const Icon(Icons.download_outlined, size: 20, color: AppColors.secondaryText),
+                const Icon(Icons.download_outlined, size: 20, color: PQTheme.vvMid),
               ],
             ),
           )).toList(),
@@ -291,7 +292,7 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
 
   Widget _buildBottomBar() {
     return Container(
-      color: AppColors.surface,
+      color: PQTheme.lightCard,
       child: Column(
         children: [
           Padding(
@@ -305,15 +306,15 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
                       hintText: 'Ask a question...',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),
-                        borderSide: const BorderSide(color: AppColors.border),
+                        borderSide: const BorderSide(color: PQTheme.lightBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),
-                        borderSide: const BorderSide(color: AppColors.border),
+                        borderSide: const BorderSide(color: PQTheme.lightBorder),
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       filled: true,
-                      fillColor: AppColors.background,
+                      fillColor: PQTheme.lightBg,
                     ),
                   ),
                 ),
@@ -329,7 +330,7 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
                     width: 40,
                     height: 40,
                     decoration: const BoxDecoration(
-                      color: AppColors.primary,
+                      color: PQTheme.vvDeep,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.send, color: Colors.white, size: 18),
@@ -351,7 +352,7 @@ class _BrowseLiveLessonScreenState extends ConsumerState<BrowseLiveLessonScreen>
                   label: const Text('Request 1-on-1'),
                   style: OutlinedButton.styleFrom(
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-                    side: const BorderSide(color: AppColors.border, width: 1.5),
+                    side: const BorderSide(color: PQTheme.vvSoft, width: 1.5),
                   ),
                 ),
               ),

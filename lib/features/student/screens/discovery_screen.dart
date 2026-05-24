@@ -7,6 +7,7 @@ import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/widgets/live_badge.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 const _categories = [
   ('Coding', Icons.code, Color(0xFFE0E7FF)),
@@ -24,7 +25,7 @@ class DiscoveryScreen extends ConsumerWidget {
     final topTutors = ref.watch(topTutorsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -69,7 +70,7 @@ class DiscoveryScreen extends ConsumerWidget {
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: PQTheme.lightBorder),
               ),
               child: const Icon(Icons.search, size: 20),
             ),
@@ -106,7 +107,7 @@ class DiscoveryScreen extends ConsumerWidget {
               Text(
                 'View all',
                 style: AppTextStyles.labelMedium.copyWith(
-                  color: AppColors.accent,
+                  color: PQTheme.vvDeep,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -153,7 +154,7 @@ class DiscoveryScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: PQTheme.lightBorder),
             ),
             child: Column(
               children: tutors.asMap().entries.map((entry) {
@@ -206,7 +207,7 @@ class DiscoveryScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: PQTheme.navy,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -225,7 +226,7 @@ class DiscoveryScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 14),
               decoration: BoxDecoration(
-                color: AppColors.accent,
+                color: PQTheme.vvDeep,
                 borderRadius: BorderRadius.circular(26),
               ),
               child: Center(
@@ -257,7 +258,7 @@ class _TrendingCard extends StatelessWidget {
         margin: const EdgeInsets.only(right: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(13),
@@ -389,10 +390,10 @@ class _TopTutorRow extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: PQTheme.vvDeep),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text('Book', style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600)),
+                  child: Text('Book', style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600, color: PQTheme.vvDeep)),
                 ),
               ),
             ],
