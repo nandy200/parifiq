@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   final bool isTutor;
@@ -59,7 +60,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       appBar: AppBar(
         title: const Text('Settings'),
         leading: widget.isTutor
@@ -82,7 +83,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               },
               child: Text(
                 'Save',
-                style: AppTextStyles.labelLarge.copyWith(color: AppColors.accent),
+                style: AppTextStyles.labelLarge.copyWith(color: PQTheme.vvDeep),
               ),
             ),
         ],
@@ -142,14 +143,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _SectionHeader(label: 'STREAMING & QUALITY'),
               _SettingTile(
                 icon: Icons.videocam_outlined,
-                iconBg: AppColors.background,
+                iconBg: PQTheme.lightBg,
                 iconColor: AppColors.primaryText,
                 title: 'Output Resolution',
                 subtitle: '1080p (60fps) recommended',
                 trailing: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryText,
+                    color: PQTheme.vvDeep,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Text(
@@ -216,7 +217,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             _SectionHeader(label: 'SYSTEM'),
             _SettingTile(
               icon: Icons.storage_outlined,
-              iconBg: AppColors.background,
+              iconBg: PQTheme.lightBg,
               iconColor: AppColors.primaryText,
               title: 'Clear Cache',
               subtitle: '142 MB stored data',
@@ -281,7 +282,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         child: Text(
                           'Terms of Service',
                           style: AppTextStyles.caption.copyWith(
+                            color: PQTheme.vvPrimary,
                             decoration: TextDecoration.underline,
+                            decorationColor: PQTheme.vvPrimary,
                           ),
                         ),
                       ),
@@ -291,7 +294,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         child: Text(
                           'Privacy Policy',
                           style: AppTextStyles.caption.copyWith(
+                            color: PQTheme.vvPrimary,
                             decoration: TextDecoration.underline,
+                            decorationColor: PQTheme.vvPrimary,
                           ),
                         ),
                       ),
@@ -317,7 +322,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
-      child: Text(label, style: AppTextStyles.overline),
+      child: Text(label, style: AppTextStyles.overline.copyWith(color: PQTheme.vvMid)),
     );
   }
 }
@@ -351,7 +356,7 @@ class _SettingTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           children: [
@@ -375,7 +380,7 @@ class _SettingTile extends StatelessWidget {
               ),
             ),
             trailing ?? (onTap != null
-                ? const Icon(Icons.chevron_right, color: AppColors.secondaryText, size: 20)
+                ? const Icon(Icons.chevron_right, color: PQTheme.vvSoft, size: 20)
                 : const SizedBox.shrink()),
           ],
         ),
@@ -411,7 +416,7 @@ class _SwitchTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: PQTheme.lightBorder),
       ),
       child: Row(
         children: [
@@ -434,7 +439,12 @@ class _SwitchTile extends StatelessWidget {
               ],
             ),
           ),
-          Switch(value: value, onChanged: onChanged),
+          Switch(
+            value: value,
+            onChanged: onChanged,
+            activeTrackColor: PQTheme.vvDeep,
+            inactiveTrackColor: PQTheme.vvSoft,
+          ),
         ],
       ),
     );

@@ -8,6 +8,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/models/models.dart';
 import '../../tutor/providers/tutor_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class LiveBroadcastingScreen extends ConsumerStatefulWidget {
   const LiveBroadcastingScreen({super.key});
@@ -160,7 +161,7 @@ class _LiveBroadcastingScreenState extends ConsumerState<LiveBroadcastingScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.black54,
+                    color: PQTheme.darkCard,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Row(
@@ -226,14 +227,14 @@ class _LiveBroadcastingScreenState extends ConsumerState<LiveBroadcastingScreen>
 
   Widget _buildChatPanel(List<MessageModel> messages) {
     return Container(
-      color: AppColors.surface,
+      color: PQTheme.darkCard,
       child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: Row(
               children: [
-                const Icon(Icons.chat_bubble_outline, size: 16, color: AppColors.secondaryText),
+                const Icon(Icons.chat_bubble_outline, size: 16, color: PQTheme.vvMid),
                 const SizedBox(width: 6),
                 Text('Live Chat', style: AppTextStyles.headlineSmall),
                 const Spacer(),
@@ -261,11 +262,11 @@ class _LiveBroadcastingScreenState extends ConsumerState<LiveBroadcastingScreen>
                             children: [
                               TextSpan(
                                 text: '${msg.senderName}  ',
-                                style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w700),
+                                style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w700, color: PQTheme.vvSoft),
                               ),
                               TextSpan(
                                 text: msg.content,
-                                style: AppTextStyles.bodySmall,
+                                style: AppTextStyles.bodySmall.copyWith(color: PQTheme.white60),
                               ),
                             ],
                           ),
@@ -287,14 +288,14 @@ class _LiveBroadcastingScreenState extends ConsumerState<LiveBroadcastingScreen>
                     decoration: InputDecoration(
                       hintText: 'Say something to viewers...',
                       filled: true,
-                      fillColor: AppColors.background,
+                      fillColor: PQTheme.darkElevated,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),
-                        borderSide: const BorderSide(color: AppColors.border),
+                        borderSide: const BorderSide(color: PQTheme.vvSoft),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),
-                        borderSide: const BorderSide(color: AppColors.border),
+                        borderSide: const BorderSide(color: PQTheme.vvSoft),
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     ),
@@ -312,7 +313,7 @@ class _LiveBroadcastingScreenState extends ConsumerState<LiveBroadcastingScreen>
                     width: 40,
                     height: 40,
                     decoration: const BoxDecoration(
-                      color: AppColors.primary,
+                      color: PQTheme.vvDeep,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.send, color: Colors.white, size: 18),
@@ -332,8 +333,8 @@ class _LiveBroadcastingScreenState extends ConsumerState<LiveBroadcastingScreen>
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border)),
+          color: PQTheme.darkCard,
+          border: Border(top: BorderSide(color: PQTheme.white08)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -393,10 +394,10 @@ class _ControlBtn extends StatelessWidget {
       bg = AppColors.live;
       iconColor = Colors.white;
     } else if (!isActive) {
-      bg = AppColors.border;
-      iconColor = AppColors.secondaryText;
+      bg = PQTheme.darkSurface;
+      iconColor = PQTheme.white60;
     } else {
-      bg = AppColors.background;
+      bg = PQTheme.darkElevated;
       iconColor = AppColors.primaryText;
     }
 

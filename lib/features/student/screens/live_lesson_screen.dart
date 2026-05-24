@@ -7,6 +7,7 @@ import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/widgets/live_badge.dart';
 import '../../../core/models/models.dart';
 import '../../tutor/providers/tutor_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class LiveLessonScreen extends ConsumerStatefulWidget {
   final String lessonId;
@@ -36,7 +37,7 @@ class _LiveLessonScreenState extends ConsumerState<LiveLessonScreen> {
         orElse: () => MockData.tutors.first);
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -145,7 +146,7 @@ class _LiveLessonScreenState extends ConsumerState<LiveLessonScreen> {
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
-              color: _isSubscribed ? AppColors.success : AppColors.primary,
+              color: _isSubscribed ? AppColors.success : PQTheme.vvDeep,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -240,7 +241,7 @@ class _LiveLessonScreenState extends ConsumerState<LiveLessonScreen> {
             const SizedBox(width: 6),
             Text('LIVE CHAT', style: AppTextStyles.overline),
             const Spacer(),
-            const Icon(Icons.tune, size: 16, color: AppColors.secondaryText),
+            const Icon(Icons.tune, size: 16, color: PQTheme.vvMid),
           ],
         ),
         const SizedBox(height: 12),
@@ -276,7 +277,7 @@ class _LiveLessonScreenState extends ConsumerState<LiveLessonScreen> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       decoration: const BoxDecoration(
         color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
+        border: Border(top: BorderSide(color: PQTheme.lightBorder)),
       ),
       child: Row(
         children: [
@@ -302,7 +303,7 @@ class _LiveLessonScreenState extends ConsumerState<LiveLessonScreen> {
               width: 36,
               height: 36,
               decoration: const BoxDecoration(
-                color: AppColors.primary,
+                color: PQTheme.vvDeep,
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.send, color: Colors.white, size: 16),
@@ -333,9 +334,9 @@ class _LiveLessonScreenState extends ConsumerState<LiveLessonScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.background,
+                      color: PQTheme.lightBg,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: PQTheme.vvSoft),
                     ),
                     child: Text('\$$amount', style: AppTextStyles.labelMedium),
                   ),
@@ -372,9 +373,9 @@ class _ActionChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: AppColors.background,
+          color: PQTheme.lightBg,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.vvSoft),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

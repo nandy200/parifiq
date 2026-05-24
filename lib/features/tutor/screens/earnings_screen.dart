@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../providers/tutor_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class EarningsScreen extends ConsumerWidget {
   const EarningsScreen({super.key});
@@ -12,7 +13,7 @@ class EarningsScreen extends ConsumerWidget {
     final earnings = ref.watch(tutorEarningsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -38,7 +39,7 @@ class EarningsScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Wallet & Earnings', style: AppTextStyles.headlineLarge),
-                Text('Teacher Partner Program', style: AppTextStyles.bodySmall),
+                Text('Teacher Partner Program', style: AppTextStyles.bodySmall.copyWith(color: PQTheme.vvPrimary)),
               ],
             ),
           ),
@@ -48,9 +49,9 @@ class EarningsScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               color: AppColors.surface,
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: PQTheme.lightBorder),
             ),
-            child: const Icon(Icons.settings_outlined, size: 20),
+            child: const Icon(Icons.settings_outlined, size: 20, color: PQTheme.vvMid),
           ),
         ],
       ),
@@ -63,7 +64,7 @@ class EarningsScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: PQTheme.navy,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -74,7 +75,7 @@ class EarningsScreen extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     'AVAILABLE FOR PAYOUT',
-                    style: AppTextStyles.overline.copyWith(color: Colors.white60),
+                    style: AppTextStyles.overline.copyWith(color: Colors.white.withOpacity(0.5)),
                   ),
                 ),
                 const Text(
@@ -101,14 +102,14 @@ class EarningsScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 12),
               decoration: BoxDecoration(
-                color: AppColors.accent,
+                color: PQTheme.vvPrimary,
                 borderRadius: BorderRadius.circular(26),
               ),
               child: const Center(
                 child: Text(
                   'Withdraw Funds',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: PQTheme.darkBg,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
@@ -129,7 +130,7 @@ class EarningsScreen extends ConsumerWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,10 +142,11 @@ class EarningsScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.border),
+                    color: PQTheme.vvPale,
+                    border: Border.all(color: PQTheme.vvSoft),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text('80/20 Split', style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600)),
+                  child: Text('80/20 Split', style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600, color: PQTheme.vvDeep)),
                 ),
               ],
             ),
@@ -153,10 +155,10 @@ class EarningsScreen extends ConsumerWidget {
             // Progress bar
             ClipRRect(
               borderRadius: BorderRadius.circular(6),
-              child: const LinearProgressIndicator(
+              child: LinearProgressIndicator(
                 value: 0.80,
-                backgroundColor: AppColors.border,
-                valueColor: AlwaysStoppedAnimation(AppColors.success),
+                backgroundColor: PQTheme.vvSoft,
+                valueColor: const AlwaysStoppedAnimation(PQTheme.vvPrimary),
                 minHeight: 8,
               ),
             ),
@@ -165,7 +167,7 @@ class EarningsScreen extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle)),
+                    Container(width: 8, height: 8, decoration: const BoxDecoration(color: PQTheme.vvPrimary, shape: BoxShape.circle)),
                     const SizedBox(width: 6),
                     Text('Your Share (80%)', style: AppTextStyles.caption),
                   ],
@@ -173,7 +175,7 @@ class EarningsScreen extends ConsumerWidget {
                 const Spacer(),
                 Row(
                   children: [
-                    Container(width: 8, height: 8, decoration: BoxDecoration(color: AppColors.secondaryText.withOpacity(0.4), shape: BoxShape.circle)),
+                    Container(width: 8, height: 8, decoration: const BoxDecoration(color: PQTheme.vvSoft, shape: BoxShape.circle)),
                     const SizedBox(width: 6),
                     Text('Platform (20%)', style: AppTextStyles.caption),
                   ],
@@ -198,14 +200,14 @@ class EarningsScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: PQTheme.lightBorder),
             ),
             child: Column(
               children: [
                 _BreakdownRow(
                   icon: Icons.people_outline,
                   iconColor: AppColors.accent,
-                  iconBg: AppColors.accentLight,
+                  iconBg: PQTheme.cyanBg,
                   title: 'Subscribers',
                   subtitle: '${earnings.activeSubscribers} active students',
                   grossAmount: '+\$${earnings.subscriberRevenue.toStringAsFixed(0)}',
@@ -214,8 +216,8 @@ class EarningsScreen extends ConsumerWidget {
                 ),
                 _BreakdownRow(
                   icon: Icons.videocam_outlined,
-                  iconColor: const Color(0xFF6366F1),
-                  iconBg: const Color(0xFFEEF2FF),
+                  iconColor: PQTheme.vvPrimary,
+                  iconBg: PQTheme.vvMist,
                   title: '1-on-1 Sessions',
                   subtitle: '${earnings.sessionsThisMonth} hours this month',
                   grossAmount: '+\$${earnings.sessionRevenue.toStringAsFixed(0)}',
@@ -225,7 +227,7 @@ class EarningsScreen extends ConsumerWidget {
                 _BreakdownRow(
                   icon: Icons.description_outlined,
                   iconColor: const Color(0xFFEA580C),
-                  iconBg: const Color(0xFFFFF7ED),
+                  iconBg: PQTheme.amberBg,
                   title: 'Resource Sales',
                   subtitle: 'Calculus PDF Guide',
                   grossAmount: '+\$${earnings.resourceRevenue.toStringAsFixed(0)}',
@@ -248,7 +250,7 @@ class EarningsScreen extends ConsumerWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           children: [
@@ -256,10 +258,10 @@ class EarningsScreen extends ConsumerWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppColors.accentLight,
+                color: PQTheme.cyanBg,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.description_outlined, color: AppColors.accent, size: 22),
+              child: const Icon(Icons.description_outlined, color: PQTheme.cyan, size: 22),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -271,7 +273,7 @@ class EarningsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.secondaryText),
+            const Icon(Icons.arrow_forward_ios, size: 14, color: PQTheme.vvMid),
           ],
         ),
       ),
@@ -343,7 +345,7 @@ class _BreakdownRow extends StatelessWidget {
             ],
           ),
         ),
-        if (!isLast) const Divider(height: 1, indent: 16, endIndent: 16),
+        if (!isLast) const Divider(height: 1, indent: 16, endIndent: 16, color: PQTheme.lightBorder),
       ],
     );
   }

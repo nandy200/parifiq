@@ -6,6 +6,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class StudentPaymentsScreen extends ConsumerWidget {
   const StudentPaymentsScreen({super.key});
@@ -15,7 +16,7 @@ class StudentPaymentsScreen extends ConsumerWidget {
     final upcomingCalls = ref.watch(upcomingCallsProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -39,7 +40,7 @@ class StudentPaymentsScreen extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
+                    color: PQTheme.vvDeep,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -141,7 +142,7 @@ class _UpcomingCallCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.vvSoft),
         ),
         child: Column(
           children: [
@@ -178,7 +179,7 @@ class _UpcomingCallCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          const Icon(Icons.schedule, size: 12, color: AppColors.secondaryText),
+                          const Icon(Icons.schedule, size: 12, color: PQTheme.vvMid),
                           const SizedBox(width: 4),
                           Text(booking.timeRangeFormatted, style: AppTextStyles.caption),
                         ],
@@ -201,14 +202,14 @@ class _UpcomingCallCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: PQTheme.vvSoft),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Center(
                         child: Text('Cancel', style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.secondaryText,
+                          color: PQTheme.vvMid,
                         )),
                       ),
                     ),
@@ -221,7 +222,7 @@ class _UpcomingCallCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
-                        color: AppColors.primary,
+                        color: PQTheme.vvDeep,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Center(
@@ -271,7 +272,7 @@ class _PastCallCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.vvSoft),
         ),
         child: Row(
           children: [
@@ -288,7 +289,7 @@ class _PastCallCard extends StatelessWidget {
                     children: [
                       Text(date, style: AppTextStyles.caption),
                       const SizedBox(width: 8),
-                      const Icon(Icons.circle, size: 4, color: AppColors.secondaryText),
+                      const Icon(Icons.circle, size: 4, color: PQTheme.vvMid),
                       const SizedBox(width: 8),
                       Text(duration, style: AppTextStyles.caption),
                     ],

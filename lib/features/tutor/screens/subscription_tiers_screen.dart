@@ -6,6 +6,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/models/models.dart';
 import '../providers/tutor_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class SubscriptionTiersScreen extends ConsumerWidget {
   const SubscriptionTiersScreen({super.key});
@@ -15,7 +16,7 @@ class SubscriptionTiersScreen extends ConsumerWidget {
     final tiers = ref.watch(subscriptionTiersProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 20),
@@ -27,7 +28,7 @@ class SubscriptionTiersScreen extends ConsumerWidget {
             onPressed: () {},
             child: Text(
               'Preview',
-              style: AppTextStyles.labelLarge.copyWith(color: AppColors.accent),
+              style: AppTextStyles.labelLarge.copyWith(color: PQTheme.vvDeep),
             ),
           ),
         ],
@@ -72,7 +73,7 @@ class SubscriptionTiersScreen extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.surface,
+      backgroundColor: PQTheme.lightCard,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -89,7 +90,7 @@ class SubscriptionTiersScreen extends ConsumerWidget {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: PQTheme.lightBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -174,9 +175,9 @@ class _TierCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: PQTheme.lightCard,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: PQTheme.lightBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,7 +231,7 @@ class _TierCard extends StatelessWidget {
                   ),
                 ),
                 PopupMenuButton<String>(
-                  icon: const Icon(Icons.more_vert, color: AppColors.secondaryText),
+                  icon: const Icon(Icons.more_vert, color: PQTheme.vvMid),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   onSelected: (value) {
                     if (value == 'edit') onEdit();
@@ -272,7 +273,7 @@ class _TierCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: PQTheme.lightBorder),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text('Edit Tier', style: AppTextStyles.labelMedium),

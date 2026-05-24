@@ -8,6 +8,7 @@ import '../../../core/widgets/live_badge.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class TutorProfileScreen extends ConsumerStatefulWidget {
   final String tutorId;
@@ -34,13 +35,13 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: PQTheme.lightBg,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             expandedHeight: 220,
             pinned: true,
-            backgroundColor: AppColors.surface,
+            backgroundColor: PQTheme.lightCard,
             leading: Padding(
               padding: const EdgeInsets.all(8),
               child: CircleAvatar(
@@ -98,7 +99,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
                           Text(tutor.name, style: AppTextStyles.headlineMedium),
                           if (tutor.isVerified) ...[
                             const SizedBox(width: 4),
-                            const Icon(Icons.verified, size: 18, color: AppColors.accent),
+                            const Icon(Icons.verified, size: 18, color: PQTheme.vvPrimary),
                           ],
                         ],
                       ),
@@ -127,7 +128,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           children: [
@@ -171,7 +172,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,12 +184,12 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.warningLight,
+                    color: PQTheme.amberBg,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     '\$${tutor.hourlyRate.toInt()}/hr',
-                    style: AppTextStyles.labelLarge.copyWith(color: AppColors.warning),
+                    style: AppTextStyles.labelLarge.copyWith(color: PQTheme.amber),
                   ),
                 ),
               ],
@@ -212,7 +213,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
                     duration: const Duration(milliseconds: 180),
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Colors.transparent,
+                      color: isSelected ? PQTheme.vvDeep : Colors.transparent,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Column(
@@ -220,7 +221,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
                         Text(
                           dayNames[i % dayNames.length],
                           style: AppTextStyles.caption.copyWith(
-                            color: isSelected ? Colors.white70 : AppColors.secondaryText,
+                            color: isSelected ? Colors.white70 : PQTheme.vvMid,
                             fontSize: 10,
                           ),
                         ),
@@ -259,10 +260,10 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 150),
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.successLight : AppColors.background,
+                      color: isSelected ? PQTheme.vvPale : AppColors.background,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: isSelected ? AppColors.success : AppColors.border,
+                        color: isSelected ? PQTheme.vvPrimary : PQTheme.vvSoft,
                         width: isSelected ? 1.5 : 1,
                       ),
                     ),
@@ -270,13 +271,13 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (isSelected) ...[
-                          const Icon(Icons.check, size: 14, color: AppColors.success),
+                          const Icon(Icons.check, size: 14, color: PQTheme.vvPrimary),
                           const SizedBox(width: 4),
                         ],
                         Text(
                           slot,
                           style: AppTextStyles.labelMedium.copyWith(
-                            color: isSelected ? AppColors.success : AppColors.primaryText,
+                            color: isSelected ? PQTheme.vvPrimary : AppColors.primaryText,
                             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                           ),
                         ),
@@ -290,6 +291,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
 
             AppButton(
               label: 'Schedule Call',
+              backgroundColor: PQTheme.vvDeep,
               onTap: _selectedSlot != null
                   ? () => ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -317,7 +319,7 @@ class _TutorProfileScreenState extends ConsumerState<TutorProfileScreen> {
               const Spacer(),
               Text(
                 'View All',
-                style: AppTextStyles.labelMedium.copyWith(color: AppColors.accent),
+                style: AppTextStyles.labelMedium.copyWith(color: PQTheme.vvDeep),
               ),
             ],
           ),
@@ -368,7 +370,7 @@ class _ProfileStat extends StatelessWidget {
 class _VerticalDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(width: 1, height: 40, color: AppColors.border);
+    return Container(width: 1, height: 40, color: PQTheme.lightBorder);
   }
 }
 

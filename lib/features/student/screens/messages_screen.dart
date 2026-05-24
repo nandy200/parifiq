@@ -6,6 +6,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/avatar_widget.dart';
 import '../../../core/models/models.dart';
 import '../providers/student_provider.dart';
+import '../../../theme/parifiq_theme.dart';
 
 class MessagesScreen extends ConsumerStatefulWidget {
   final String tutorId;
@@ -53,7 +54,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: PQTheme.lightBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -74,7 +75,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.border)),
+        border: Border(bottom: BorderSide(color: PQTheme.lightBorder)),
       ),
       child: Row(
         children: [
@@ -184,7 +185,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       decoration: const BoxDecoration(
         color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
+        border: Border(top: BorderSide(color: PQTheme.lightBorder)),
       ),
       child: Row(
         children: [
@@ -195,15 +196,15 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
               height: 36,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: PQTheme.lightBorder),
               ),
-              child: const Icon(Icons.add, size: 18, color: AppColors.secondaryText),
+              child: const Icon(Icons.add, size: 18, color: PQTheme.vvMid),
             ),
           ),
           const SizedBox(width: 8),
           GestureDetector(
             onTap: () {},
-            child: const Icon(Icons.sentiment_satisfied_outlined, size: 22, color: AppColors.secondaryText),
+            child: const Icon(Icons.sentiment_satisfied_outlined, size: 22, color: PQTheme.vvMid),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -226,7 +227,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: _inputCtrl.text.isNotEmpty ? AppColors.primary : AppColors.border,
+                color: _inputCtrl.text.isNotEmpty ? PQTheme.vvDeep : PQTheme.lightBorder,
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.send, color: Colors.white, size: 16),
@@ -257,14 +258,14 @@ class _MessageBubble extends StatelessWidget {
             ),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: isMe ? AppColors.primary : AppColors.background,
+              color: isMe ? PQTheme.vvDeep : PQTheme.lightBg,
               borderRadius: BorderRadius.only(
                 topLeft: const Radius.circular(18),
                 topRight: const Radius.circular(18),
                 bottomLeft: Radius.circular(isMe ? 18 : 4),
                 bottomRight: Radius.circular(isMe ? 4 : 18),
               ),
-              border: isMe ? null : Border.all(color: AppColors.border),
+              border: isMe ? null : Border.all(color: PQTheme.lightBorder),
             ),
             child: Text(
               message.content,
@@ -277,7 +278,7 @@ class _MessageBubble extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             message.timeFormatted,
-            style: AppTextStyles.caption.copyWith(fontSize: 10),
+            style: AppTextStyles.caption.copyWith(fontSize: 10, color: PQTheme.vvMid),
           ),
         ],
       ),
@@ -327,7 +328,7 @@ class _TypingDotsState extends State<_TypingDots> with SingleTickerProviderState
               height: 5,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.secondaryText.withOpacity(opacity),
+                color: PQTheme.vvMid.withOpacity(opacity),
               ),
             ),
           );
@@ -353,12 +354,12 @@ class _ActionButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: PQTheme.lightBorder),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: AppColors.secondaryText),
+            Icon(icon, size: 14, color: PQTheme.vvMid),
             const SizedBox(width: 6),
             Text(label, style: AppTextStyles.labelMedium),
           ],

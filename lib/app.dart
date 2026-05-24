@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/router/app_router.dart';
-import 'core/theme/app_theme.dart';
+import 'theme/parifiq_theme.dart';
 
 class ParifiqApp extends ConsumerWidget {
   const ParifiqApp({super.key});
@@ -12,7 +12,9 @@ class ParifiqApp extends ConsumerWidget {
 
     return MaterialApp.router(
       title: 'Parifiq',
-      theme: AppTheme.lightTheme,
+      theme: PQTheme.lightTheme,
+      darkTheme: PQTheme.darkTheme,
+      themeMode: ThemeMode.dark,
       routerConfig: router,
       debugShowCheckedModeBanner: false,
     );
